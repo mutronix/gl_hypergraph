@@ -383,15 +383,15 @@ void render_frame(const hg_graph *graph, int width, int height,
   glLineWidth(1.0f);
   draw_edge_pairs(graph, fade, 0.34f, 0.13f);
 
-  float point_scale = (float)height / 800.0f;
-  if (point_scale < 1.0f)
-    point_scale = 1.0f;
-  if (point_scale > 2.0f)
-    point_scale = 2.0f;
+  float point_scale = ((float)height / 800.0f) * 1.45f;
+  if (point_scale < 1.35f)
+    point_scale = 1.35f;
+  if (point_scale > 3.2f)
+    point_scale = 3.2f;
 
-  draw_nodes(graph, fade, seconds, 11.0f * point_scale, 0.50f, 0.030f);
-  draw_nodes(graph, fade, seconds, 5.0f * point_scale, 0.35f, 0.085f);
-  draw_nodes(graph, fade, seconds, 2.2f * point_scale, 0.10f, 0.95f);
+    draw_nodes(graph, fade, seconds, 11.0f * point_scale, 0.85f, 0.040f);
+    draw_nodes(graph, fade, seconds, 5.0f * point_scale, 0.75f, 0.12f);
+    draw_nodes(graph, fade, seconds, 2.2f * point_scale, 0.55f, 0.95f);
 
   draw_core_glow(center_x, center_y, center_z, cloud_radius * 0.9f,
                  fade, graph->node_count);
