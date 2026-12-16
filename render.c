@@ -1,3 +1,20 @@
+/*
+ * Copyright (C) 2026 Vitaliy Lisinin <mutronix.cpp@gmail.com>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://gnu.org>.
+ */
+
 #include "render.h"
 
 #include <math.h>
@@ -317,7 +334,7 @@ void render_frame(const hg_graph *graph, int width, int height,
   float cloud_radius = graph_max_radius(graph, center_x, center_y, center_z);
   float radius = cloud_radius * 2.50f + 0.22f +
                  0.06f * sinf((float)seconds * 0.087f);
-  float angle = (float)seconds * 0.055f;
+  float angle = 0.35f;
   float elevation = 0.20f + 0.10f * sinf((float)seconds * 0.041f);
   float cos_elevation = cosf(elevation);
 
@@ -326,6 +343,15 @@ void render_frame(const hg_graph *graph, int width, int height,
             center_z + radius * cos_elevation * cosf(angle),
             center_x, center_y, center_z,
             0.0, 1.0, 0.0);
+
+  // Slow horizontal spin of the whole model around its vertical axis.
+  // Negative Y rotation reads clockwise when looking down at the cloud.
+  double spin = fmod(seconds * 0.06, 2.0 * 3.14159265358979323846);
+  float spin_degrees = -(float)spin * 57.2957795f;
+
+  glTranslatef(center_x, center_y, center_z);
+  glRotatef(spin_degrees, 0.0f, 1.0f, 0.0f);
+  glTranslatef(-center_x, -center_y, -center_z);
 
   const float fade = graph->fade;
 

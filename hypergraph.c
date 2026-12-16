@@ -1,9 +1,26 @@
+/*
+ * Copyright (C) 2026 Vitaliy Lisinin <mutronix.cpp@gmail.com>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://gnu.org>.
+ */
+
 #include "hypergraph.h"
 
 #include <math.h>
 #include <string.h>
 
-#define HG_REWRITE_INTERVAL 0.004f
+#define HG_REWRITE_INTERVAL 0.3f
 #define HG_FADE_IN_TIME 1.2f
 #define HG_FADE_OUT_TIME 2.6f
 #define HG_HOLD_TIME 10.0f
